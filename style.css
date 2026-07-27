@@ -485,3 +485,32 @@ a:focus-visible, button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+/* ---------------------------------------
+   Reveal on scroll
+--------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* stagger siblings that reveal together */
+.stack-grid .reveal:nth-child(1) { transition-delay: 0ms; }
+.stack-grid .reveal:nth-child(2) { transition-delay: 70ms; }
+.stack-grid .reveal:nth-child(3) { transition-delay: 140ms; }
+.stack-grid .reveal:nth-child(4) { transition-delay: 210ms; }
+.stack-grid .reveal:nth-child(5) { transition-delay: 280ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
