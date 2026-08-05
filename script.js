@@ -73,6 +73,24 @@ if (grid) {
 }
 
 // ---------------------------------------
+// Email de contacto (armado en runtime para que no quede
+// como texto plano en el HTML/JS servido y evitar bots de spam)
+// ---------------------------------------
+const emailContact = document.getElementById("emailContact");
+const emailValue = document.getElementById("emailValue");
+
+if (emailContact && emailValue) {
+  const codes = [
+    106, 117, 108, 105, 97, 110, 97, 115, 99, 101, 110, 122, 105, 109,
+    64,
+    103, 109, 97, 105, 108, 46, 99, 111, 109,
+  ];
+  const address = codes.map((c) => String.fromCharCode(c)).join("");
+  emailContact.href = "mailto:" + address;
+  emailValue.textContent = address;
+}
+
+// ---------------------------------------
 // Animación al hacer scroll (reveal)
 // ---------------------------------------
 const revealEls = document.querySelectorAll(".reveal");

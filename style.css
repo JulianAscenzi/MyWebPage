@@ -330,6 +330,164 @@ main { position: relative; z-index: 1; }
 }
 
 /* ---------------------------------------
+   Education section
+--------------------------------------- */
+.education {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 4rem 6vw;
+  border-top: 1px solid var(--border);
+}
+
+.education h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  margin: 0 0 2.25rem;
+}
+
+.edu-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.edu-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.3rem 1.4rem;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.25s ease;
+}
+.edu-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.edu-date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.edu-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin: 0.4rem 0 0.2rem;
+}
+
+.edu-org {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  margin: 0 0 0.6rem;
+}
+
+.edu-detail {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  margin: 0.3rem 0 0;
+}
+.edu-detail strong { color: var(--text); }
+
+/* ---------------------------------------
+   Projects section
+--------------------------------------- */
+.projects {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 4rem 6vw;
+  border-top: 1px solid var(--border);
+}
+
+.projects h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  margin: 0 0 2.25rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem 1.5rem;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.25s ease;
+}
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.project-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.project-date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.project-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 0 0 0.6rem;
+}
+.project-title a:hover { color: var(--accent); }
+
+.project-desc {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  margin: 0 0 0.8rem;
+}
+
+.project-list {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+}
+
+/* ---------------------------------------
    Stack section
 --------------------------------------- */
 .stack {
@@ -381,6 +539,57 @@ main { position: relative; z-index: 1; }
 }
 
 /* ---------------------------------------
+   Languages section
+--------------------------------------- */
+.languages {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 4rem 6vw;
+  border-top: 1px solid var(--border);
+}
+
+.languages h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  margin: 0 0 2.25rem;
+}
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.9rem;
+}
+
+.lang-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.25s ease;
+}
+.lang-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.lang-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.lang-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------------------------------------
    Contact
 --------------------------------------- */
 .contact {
@@ -406,10 +615,6 @@ main { position: relative; z-index: 1; }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1rem;
-}
-
-.contact-cards--single {
-  grid-template-columns: minmax(260px, 340px);
 }
 
 .contact-card {
@@ -502,10 +707,26 @@ a:focus-visible, button:focus-visible {
 
 /* stagger siblings that reveal together */
 .stack-grid .reveal:nth-child(1) { transition-delay: 0ms; }
-.stack-grid .reveal:nth-child(2) { transition-delay: 70ms; }
-.stack-grid .reveal:nth-child(3) { transition-delay: 140ms; }
-.stack-grid .reveal:nth-child(4) { transition-delay: 210ms; }
-.stack-grid .reveal:nth-child(5) { transition-delay: 280ms; }
+.stack-grid .reveal:nth-child(2) { transition-delay: 40ms; }
+.stack-grid .reveal:nth-child(3) { transition-delay: 80ms; }
+.stack-grid .reveal:nth-child(4) { transition-delay: 120ms; }
+.stack-grid .reveal:nth-child(5) { transition-delay: 160ms; }
+.stack-grid .reveal:nth-child(6) { transition-delay: 200ms; }
+.stack-grid .reveal:nth-child(7) { transition-delay: 240ms; }
+.stack-grid .reveal:nth-child(8) { transition-delay: 280ms; }
+.stack-grid .reveal:nth-child(9) { transition-delay: 320ms; }
+.stack-grid .reveal:nth-child(10) { transition-delay: 360ms; }
+.stack-grid .reveal:nth-child(11) { transition-delay: 400ms; }
+
+.edu-grid .reveal:nth-child(1) { transition-delay: 0ms; }
+.edu-grid .reveal:nth-child(2) { transition-delay: 90ms; }
+
+.projects-grid .reveal:nth-child(1) { transition-delay: 0ms; }
+.projects-grid .reveal:nth-child(2) { transition-delay: 90ms; }
+.projects-grid .reveal:nth-child(3) { transition-delay: 180ms; }
+
+.lang-grid .reveal:nth-child(1) { transition-delay: 0ms; }
+.lang-grid .reveal:nth-child(2) { transition-delay: 70ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal {
