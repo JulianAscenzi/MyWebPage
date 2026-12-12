@@ -72,6 +72,8 @@ const TRANSLATIONS = {
     "contact.eyebrow": "Contacto",
     "contact.title": "¿Hablamos?",
     "contact.sub": "Abierto a proyectos, prácticas y buenas conversaciones sobre software.",
+    "contact.copy": "Copiar",
+    "contact.copied": "¡Copiado!",
   },
   en: {
     "meta.title": "Julián Ascenzi — Software Developer",
@@ -143,6 +145,8 @@ const TRANSLATIONS = {
     "contact.eyebrow": "Contact",
     "contact.title": "Let's talk",
     "contact.sub": "Open to projects, internships, and good conversations about software.",
+    "contact.copy": "Copy",
+    "contact.copied": "Copied!",
   },
 };
 
@@ -261,6 +265,7 @@ if (filterButtons.length && projectCards.length) {
 // ---------------------------------------
 const emailContact = document.getElementById("emailContact");
 const emailValue = document.getElementById("emailValue");
+const copyEmailBtn = document.getElementById("copyEmail");
 
 if (emailContact && emailValue) {
   const codes = [
@@ -271,6 +276,54 @@ if (emailContact && emailValue) {
   const address = codes.map((c) => String.fromCharCode(c)).join("");
   emailContact.href = "mailto:" + address;
   emailValue.textContent = address;
+
+  if (copyEmailBtn) {
+    let resetTimer;
+    copyEmailBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(address);
+      } catch (err) {
+        // Fallback si clipboard API no está disponible
+        const tmp = document.createElement("textarea");
+        tmp.value = address;
+        tmp.setAttribute("readonly", "");
+        tmp.style.position = "absolute";
+        tmp.style.left = "-9999px";
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+      }
+      copyEmailBtn.textContent = TRANSLATIONS[currentLang]["contact.copied"];
+      copyEmailBtn.classList.add("is-copied");
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyEmailBtn.textContent = TRANSLATIONS[currentLang]["contact.copy"];
+        copyEmailBtn.classList.remove("is-copied");
+      }, 1800);
+    });
+  }
+}
+
+// ---------------------------------------
+// Menú móvil
+// ---------------------------------------
+const menuToggle = document.getElementById("menuToggle");
+const mobileNav = document.getElementById("mobileNav");
+
+if (menuToggle && mobileNav) {
+  const setMenuOpen = (open) => {
+    mobileNav.hidden = !open;
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+
+  menuToggle.addEventListener("click", () => {
+    setMenuOpen(mobileNav.hidden);
+  });
+
+  mobileNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
 }
 
 // ---------------------------------------

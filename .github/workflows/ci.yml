@@ -1,0 +1,40 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check JavaScript syntax
+        run: node --check script.js
+
+      - name: Validate i18n keys and local assets
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re
+
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          js = pathlib.Path("script.js").read_text(encoding="utf-8")
+
+          # Check i18n keys exist in both es and en dictionaries
+          keys = set(re.findall(r'data-i18n(?:-html)?="([^"]+)"', html))
+          es_block, en_block = js.split("en: {", 1)
+          missing_es = [k for k in sorted(keys) if f'"{k}":' not in es_block]
+          missing_en = [k for k in sorted(keys) if f'"{k}":' not in en_block]
+          assert not missing_es, f"Missing ES keys: {missing_es}"
+          assert not missing_en, f"Missing EN keys: {missing_en}"
+
+          # Check local src/href/content asset paths exist
+          refs = re.findall(r'(?:src|href)="(?!https?://|mailto:|#|data:)([^"]+)"', html)
+          refs += re.findall(r'property="og:image"\s+content="([^"]+)"', html)
+          missing_files = [r for r in sorted(set(refs)) if not pathlib.Path(r).exists()]
+          assert not missing_files, f"Missing local files: {missing_files}"
+          print(f"OK: {len(keys)} i18n keys and {len(set(refs))} local asset references verified.")
+          EOF
