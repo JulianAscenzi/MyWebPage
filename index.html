@@ -4,17 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Julián Ascenzi — Desarrollador de Software</title>
-<meta name="description" content="Julián Ascenzi, estudiante de Ciencias de la Computación (UBA) y desarrollador de software. Educación, proyectos, stack técnico y contacto.">
+<meta name="description" content="Julián Ascenzi, estudiante de Ciencias de la Computación (UBA) y desarrollador de software. Proyectos en Java, Python, TypeScript, QA Automation e infraestructura.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Julián Ascenzi — Desarrollador de Software">
+<meta property="og:description" content="Portfolio de Julián Ascenzi: proyectos en Backend (Java/Spring Boot, Python/FastAPI), Full-Stack, QA Automation, RPA y Machine Learning.">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Julián Ascenzi — Desarrollador de Software">
+<meta name="twitter:description" content="Portfolio de Julián Ascenzi: proyectos en Backend, Full-Stack, QA Automation, RPA y Machine Learning.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316161D'/%3E%3Ctext x='11' y='43' font-family='system-ui,sans-serif' font-weight='700' font-size='30' fill='%23F8F8FC'%3EJA%3C/text%3E%3Ccircle cx='51' cy='41' r='4.5' fill='%235B4FE9'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>
   (function () {
+    document.documentElement.classList.add("js-ready");
     var stored = localStorage.getItem("theme");
     var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     var theme = stored || (prefersDark ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", theme);
+    var lang = localStorage.getItem("lang");
+    if (lang === "en" || lang === "es") {
+      document.documentElement.lang = lang;
+    }
   })();
 </script>
 </head>
@@ -25,12 +38,12 @@
 <header class="site-header">
   <a href="#top" class="brand">JA<span class="dot">.</span></a>
   <nav class="nav-links">
-    <a href="#educacion">Educación</a>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#stack">Stack</a>
-    <a href="#idiomas">Idiomas</a>
-    <a href="#contacto">Contacto</a>
-    <a class="nav-cta" href="https://www.linkedin.com/in/juli%C3%A1n-ascenzi-19435b320/" target="_blank" rel="noopener">Escribime</a>
+    <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+    <a href="#stack" data-i18n="nav.stack">Stack</a>
+    <a href="#educacion" data-i18n="nav.education">Educación</a>
+    <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+    <a class="nav-cta" href="#contacto" data-i18n="nav.cta">Contactame</a>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language to English">EN</button>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
       <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
@@ -43,81 +56,86 @@
   <section class="hero">
     <div class="hero-text">
       <div class="avatar-row">
-        <img class="avatar" src="assets/Perfil.jpeg" alt="Foto de Julián Ascenzi" width="72" height="72">
-        <p class="eyebrow">Carta de presentación</p>
+        <img class="avatar" src="assets/perfil-avatar.jpg" alt="Foto de Julián Ascenzi" width="72" height="72">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Portfolio técnico</p>
       </div>
       <h1>Julián<br>Ascenzi</h1>
-      <p class="role">Estudiante de Ciencias de la Computación — UBA<br>Desarrollador de software</p>
-      <p class="bio">Me interesa el software bien construido y verificable: APIs confiables en Java y Python, consistencia de datos, automatización QA e infraestructura reproducible. Combino la carrera con proyectos propios como <strong>StockFlow</strong> y colaboraciones como <strong>Lupulados</strong>.</p>
+      <p class="role" data-i18n-html="hero.role">Desarrollador Backend &amp; QA Automation<br>Ciencias de la Computación — UBA</p>
+      <p class="bio" data-i18n-html="hero.bio">Construyo software verificable y reproducible: APIs confiables en Java y Python, consistencia de datos, automatización E2E e infraestructura en contenedores. Combino la carrera con proyectos propios como <strong>StockFlow</strong> y colaboraciones como <strong>Lupulados</strong>.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://www.linkedin.com/in/juli%C3%A1n-ascenzi-19435b320/" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.11 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.5h4.56V23H.22V8.5zM8.34 8.5h4.37v1.98h.06c.61-1.15 2.1-2.36 4.33-2.36 4.63 0 5.49 3.05 5.49 7.02V23h-4.56v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.66 1.8-2.66 3.65V23H8.34V8.5z"/></svg>
-          Conectemos en LinkedIn
+          <span data-i18n="hero.ctaLinkedin">Conectemos en LinkedIn</span>
         </a>
-        <a class="btn btn-secondary" href="CV_Julian_Ascenzi.pdf" download>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
-          Descargar CV
+        <a class="btn btn-secondary" href="CV_Julian_Ascenzi.pdf" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span data-i18n="hero.ctaCv">Ver CV (PDF)</span>
         </a>
       </div>
     </div>
 
-    <div class="hero-visual" aria-hidden="false">
-      <div class="activity-card">
-        <div class="activity-head">
-          <span class="activity-title">Actividad</span>
-          <span class="activity-sub">últimos meses</span>
+    <div class="hero-visual">
+      <div class="snapshot-card">
+        <div class="snapshot-head">
+          <span class="snapshot-title" data-i18n="snap.title">Perfil técnico</span>
+          <span class="snapshot-badge" data-i18n="snap.badge">Disponible</span>
         </div>
-        <div class="activity-grid" id="activityGrid" aria-hidden="true"></div>
-        <div class="activity-legend">
-          <span>menos</span>
-          <span class="legend-swatch" data-level="0"></span>
-          <span class="legend-swatch" data-level="1"></span>
-          <span class="legend-swatch" data-level="2"></span>
-          <span class="legend-swatch" data-level="3"></span>
-          <span class="legend-swatch" data-level="4"></span>
-          <span>más</span>
+        <dl class="snapshot-list">
+          <div class="snapshot-row">
+            <dt data-i18n="snap.focusLabel">Foco</dt>
+            <dd data-i18n="snap.focusVal">Backend (Java / Python) · QA Automation</dd>
+          </div>
+          <div class="snapshot-row">
+            <dt data-i18n="snap.flagshipLabel">Destacado</dt>
+            <dd data-i18n="snap.flagshipVal">StockFlow — 406 tests backend · 35 E2E</dd>
+          </div>
+          <div class="snapshot-row">
+            <dt data-i18n="snap.eduLabel">Formación</dt>
+            <dd data-i18n="snap.eduVal">Lic. Ciencias de la Computación (UBA)</dd>
+          </div>
+          <div class="snapshot-row">
+            <dt data-i18n="snap.locLabel">Base</dt>
+            <dd data-i18n="snap.locVal">Buenos Aires · Español / Inglés</dd>
+          </div>
+        </dl>
+        <div class="snapshot-foot">
+          <a href="https://github.com/JulianAscenzi" target="_blank" rel="noopener" class="snapshot-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.29 0 .32.22.7.83.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>github.com/JulianAscenzi</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
-        <p class="activity-note">Actividad reciente en proyectos propios y colaboraciones.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="education" id="educacion">
-    <p class="eyebrow reveal">Educación</p>
-    <h2 class="reveal">De dónde vengo</h2>
-    <div class="edu-grid">
-      <div class="edu-item reveal">
-        <span class="edu-date">2023 — presente</span>
-        <h3 class="edu-title">Licenciatura en Ciencias de la Computación</h3>
-        <p class="edu-org">Universidad de Buenos Aires, Facultad de Ciencias Exactas y Naturales</p>
-        <p class="edu-detail"><strong>Aprobadas:</strong> Introducción a la Programación · Álgebra I · Análisis I · Algoritmos y Estructuras de Datos · Sistemas Digitales</p>
-        <p class="edu-detail"><strong>En curso:</strong> Técnicas de Diseño de Algoritmos · Paradigmas de Programación · Lenguajes Formales, Autómatas y Computabilidad</p>
-      </div>
-      <div class="edu-item reveal">
-        <span class="edu-date">2026</span>
-        <h3 class="edu-title">Advanced Learning Algorithms</h3>
-        <p class="edu-org">DeepLearning.AI</p>
       </div>
     </div>
   </section>
 
   <section class="projects" id="proyectos">
-    <p class="eyebrow reveal">Proyectos</p>
-    <h2 class="reveal">En qué estoy trabajando</h2>
+    <p class="eyebrow reveal" data-i18n="projects.eyebrow">Proyectos</p>
+    <div class="projects-header reveal">
+      <h2 data-i18n="projects.title">En qué estoy trabajando</h2>
+      <div class="filter-bar" role="group" aria-label="Filtrar proyectos por área">
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="filter.all">Todos</button>
+        <button class="filter-btn" type="button" data-filter="backend" aria-pressed="false" data-i18n="filter.backend">Backend / Full-Stack</button>
+        <button class="filter-btn" type="button" data-filter="qa" aria-pressed="false" data-i18n="filter.qa">QA / RPA</button>
+        <button class="filter-btn" type="button" data-filter="data" aria-pressed="false" data-i18n="filter.data">Data / ML</button>
+      </div>
+    </div>
+
     <div class="projects-grid">
-      <div class="project-card reveal">
+      <article class="project-card is-featured reveal" data-category="backend">
         <div class="project-head">
           <span class="project-date">2026</span>
-          <span class="project-role">Proyecto propio</span>
+          <span class="project-role" data-i18n="proj.own">Proyecto propio</span>
+          <span class="project-badge" data-i18n="proj.featured">Destacado</span>
         </div>
         <h3 class="project-title">
           <a href="https://github.com/JulianAscenzi/StockFlow" target="_blank" rel="noopener">StockFlow</a>
         </h3>
-        <p class="project-desc">Aplicación web full-stack de inventario y ventas para pequeños comercios, enfocada en consistencia de datos, confiabilidad y entrega verificable.</p>
+        <p class="project-desc" data-i18n="proj.stockflow.desc">Aplicación web full-stack de inventario y ventas para pequeños comercios, enfocada en consistencia de datos, confiabilidad y entrega verificable.</p>
         <ul class="project-list">
-          <li>Backend Java 21 / Spring Boot con PostgreSQL, Flyway, autenticación JWT, bloqueos pesimistas e idempotencia persistente</li>
-          <li>406 tests backend y 35 escenarios E2E con Playwright en frontend React + TypeScript</li>
-          <li>Observabilidad con Prometheus, Grafana y Alertmanager, despliegue en Kubernetes/Helm e imágenes OCI en GHCR</li>
+          <li data-i18n="proj.stockflow.b1">Backend Java 21 / Spring Boot con PostgreSQL, Flyway, autenticación JWT, bloqueos pesimistas e idempotencia persistente</li>
+          <li data-i18n="proj.stockflow.b2">406 tests backend y 35 escenarios E2E con Playwright en frontend React + TypeScript</li>
+          <li data-i18n="proj.stockflow.b3">Observabilidad con Prometheus, Grafana y Alertmanager, despliegue en Kubernetes/Helm e imágenes OCI en GHCR</li>
         </ul>
         <div class="project-tags">
           <span class="tag">Java 21</span>
@@ -129,21 +147,27 @@
           <span class="tag">Kubernetes</span>
           <span class="tag">Playwright</span>
         </div>
-      </div>
+        <div class="project-actions">
+          <a class="project-link" href="https://github.com/JulianAscenzi/StockFlow" target="_blank" rel="noopener">
+            <span data-i18n="proj.viewRepo">Ver repositorio</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
 
-      <div class="project-card reveal">
+      <article class="project-card reveal" data-category="qa">
         <div class="project-head">
           <span class="project-date">2026</span>
-          <span class="project-role">Proyecto propio</span>
+          <span class="project-role" data-i18n="proj.own">Proyecto propio</span>
         </div>
         <h3 class="project-title">
           <a href="https://github.com/JulianAscenzi/mobilebank-qa-suite" target="_blank" rel="noopener">MobileBank QA Suite</a>
         </h3>
-        <p class="project-desc">Suite de QA Automation end-to-end sobre un sistema bancario simulado en Spring Boot 3, Java 21 y SQL Server 2022.</p>
+        <p class="project-desc" data-i18n="proj.mobilebank.desc">Suite de QA Automation end-to-end sobre un sistema bancario simulado en Spring Boot 3, Java 21 y SQL Server 2022.</p>
         <ul class="project-list">
-          <li>Pruebas móviles E2E con Appium + WebdriverIO (Android/iOS) y Playwright en viewports móviles</li>
-          <li>Validación de APIs REST y SOAP con Postman/Newman, JUnit 5, MockMvc y Testcontainers</li>
-          <li>Verificación de stored procedures T-SQL, análisis de logs JSON en Python y matriz de trazabilidad</li>
+          <li data-i18n="proj.mobilebank.b1">Pruebas móviles E2E con Appium + WebdriverIO (Android/iOS) y Playwright en viewports móviles</li>
+          <li data-i18n="proj.mobilebank.b2">Validación de APIs REST y SOAP con Postman/Newman, JUnit 5, MockMvc y Testcontainers</li>
+          <li data-i18n="proj.mobilebank.b3">Verificación de stored procedures T-SQL, análisis de logs JSON en Python y matriz de trazabilidad</li>
         </ul>
         <div class="project-tags">
           <span class="tag">Appium</span>
@@ -154,21 +178,27 @@
           <span class="tag">SQL Server</span>
           <span class="tag">Testcontainers</span>
         </div>
-      </div>
+        <div class="project-actions">
+          <a class="project-link" href="https://github.com/JulianAscenzi/mobilebank-qa-suite" target="_blank" rel="noopener">
+            <span data-i18n="proj.viewRepo">Ver repositorio</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
 
-      <div class="project-card reveal">
+      <article class="project-card reveal" data-category="qa">
         <div class="project-head">
           <span class="project-date">2026</span>
-          <span class="project-role">Proyecto propio</span>
+          <span class="project-role" data-i18n="proj.own">Proyecto propio</span>
         </div>
         <h3 class="project-title">
           <a href="https://github.com/JulianAscenzi/orderflow-rpa" target="_blank" rel="noopener">OrderFlow RPA</a>
         </h3>
-        <p class="project-desc">Automatización RPA de procesamiento de pedidos CSV y Excel mediante navegador real Chromium contra un portal FastAPI local.</p>
+        <p class="project-desc" data-i18n="proj.orderflow.desc">Automatización RPA de procesamiento de pedidos CSV y Excel mediante navegador real Chromium contra un portal FastAPI local.</p>
         <ul class="project-list">
-          <li>Orquestación con Robot Framework y Browser Library (Playwright), reintentos técnicos y capturas ante fallos</li>
-          <li>Persistencia en SQLite con unicidad por orden para reejecuciones seguras y bitácora auditable JSONL/Excel</li>
-          <li>Cobertura unitaria, de integración y E2E con pytest sobre flujo completo CSV y XLSX</li>
+          <li data-i18n="proj.orderflow.b1">Orquestación con Robot Framework y Browser Library (Playwright), reintentos técnicos y capturas ante fallos</li>
+          <li data-i18n="proj.orderflow.b2">Persistencia en SQLite con unicidad por orden para reejecuciones seguras y bitácora auditable JSONL/Excel</li>
+          <li data-i18n="proj.orderflow.b3">Cobertura unitaria, de integración y E2E con pytest sobre flujo completo CSV y XLSX</li>
         </ul>
         <div class="project-tags">
           <span class="tag">Python</span>
@@ -178,20 +208,26 @@
           <span class="tag">SQLite</span>
           <span class="tag">pytest</span>
         </div>
-      </div>
+        <div class="project-actions">
+          <a class="project-link" href="https://github.com/JulianAscenzi/orderflow-rpa" target="_blank" rel="noopener">
+            <span data-i18n="proj.viewRepo">Ver repositorio</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
 
-      <div class="project-card reveal">
+      <article class="project-card reveal" data-category="data">
         <div class="project-head">
           <span class="project-date">2026</span>
-          <span class="project-role">Proyecto propio</span>
+          <span class="project-role" data-i18n="proj.own">Proyecto propio</span>
         </div>
         <h3 class="project-title">
           <a href="https://github.com/JulianAscenzi/churnPrediction" target="_blank" rel="noopener">Churn Prediction</a>
         </h3>
-        <p class="project-desc">Proyecto de Machine Learning end-to-end para predecir fuga de clientes en telecomunicaciones con pipeline reproducible y API de inferencia.</p>
+        <p class="project-desc" data-i18n="proj.churn.desc">Proyecto de Machine Learning end-to-end para predecir fuga de clientes en telecomunicaciones con pipeline reproducible y API de inferencia.</p>
         <ul class="project-list">
-          <li>Preprocesamiento, entrenamiento con Random Forest y evaluación orientada a datos desbalanceados</li>
-          <li>Servicio FastAPI (POST /predict) con validación Pydantic, documentación OpenAPI y tests con pytest</li>
+          <li data-i18n="proj.churn.b1">Preprocesamiento, entrenamiento con Random Forest y evaluación orientada a datos desbalanceados</li>
+          <li data-i18n="proj.churn.b2">Servicio FastAPI (POST /predict) con validación Pydantic, documentación OpenAPI y tests con pytest</li>
         </ul>
         <div class="project-tags">
           <span class="tag">Python</span>
@@ -201,21 +237,27 @@
           <span class="tag">pandas</span>
           <span class="tag">pytest</span>
         </div>
-      </div>
+        <div class="project-actions">
+          <a class="project-link" href="https://github.com/JulianAscenzi/churnPrediction" target="_blank" rel="noopener">
+            <span data-i18n="proj.viewRepo">Ver repositorio</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
 
-      <div class="project-card reveal">
+      <article class="project-card reveal" data-category="backend">
         <div class="project-head">
           <span class="project-date">2026</span>
-          <span class="project-role">Colaborador</span>
+          <span class="project-role" data-i18n="proj.collab">Colaborador</span>
         </div>
         <h3 class="project-title">
           <a href="https://github.com/juanascenzi-dev/Lupulados" target="_blank" rel="noopener">Lupulados</a>
         </h3>
-        <p class="project-desc">Colaboración en el desarrollo de una aplicación web full-stack, en un monorepo pnpm con TypeScript, desplegada en Vercel.</p>
+        <p class="project-desc" data-i18n="proj.lupulados.desc">Colaboración en el desarrollo de una aplicación web full-stack, en un monorepo pnpm con TypeScript, desplegada en Vercel.</p>
         <ul class="project-list">
-          <li>API REST con Express 5, validación de esquemas con Zod y persistencia en PostgreSQL mediante Drizzle ORM</li>
-          <li>Especificación OpenAPI 3.1 con generación automática (Orval) de cliente React Query y esquemas Zod</li>
-          <li>Arquitectura de monorepo con project references de TypeScript (composite builds) y bundling con esbuild</li>
+          <li data-i18n="proj.lupulados.b1">API REST con Express 5, validación de esquemas con Zod y persistencia en PostgreSQL mediante Drizzle ORM</li>
+          <li data-i18n="proj.lupulados.b2">Especificación OpenAPI 3.1 con generación automática (Orval) de cliente React Query y esquemas Zod</li>
+          <li data-i18n="proj.lupulados.b3">Arquitectura de monorepo con project references de TypeScript (composite builds) y bundling con esbuild</li>
         </ul>
         <div class="project-tags">
           <span class="tag">TypeScript</span>
@@ -228,33 +270,39 @@
           <span class="tag">pnpm workspaces</span>
           <span class="tag">esbuild</span>
         </div>
-      </div>
+        <div class="project-actions">
+          <a class="project-link" href="https://github.com/juanascenzi-dev/Lupulados" target="_blank" rel="noopener">
+            <span data-i18n="proj.viewRepo">Ver repositorio</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
     </div>
   </section>
 
   <section class="stack" id="stack">
-    <p class="eyebrow reveal">Stack técnico</p>
-    <h2 class="reveal">Con qué trabajo</h2>
+    <p class="eyebrow reveal" data-i18n="stack.eyebrow">Stack técnico</p>
+    <h2 class="reveal" data-i18n="stack.title">Con qué trabajo</h2>
     <div class="stack-grid">
       <div class="stack-item reveal">
         <span class="stack-label">Java</span>
-        <span class="stack-tag">lenguaje</span>
+        <span class="stack-tag" data-i18n="tag.lang">lenguaje</span>
       </div>
       <div class="stack-item reveal">
         <span class="stack-label">Spring Boot</span>
-        <span class="stack-tag">framework</span>
+        <span class="stack-tag" data-i18n="tag.framework">framework</span>
       </div>
       <div class="stack-item reveal">
         <span class="stack-label">Python</span>
-        <span class="stack-tag">lenguaje</span>
+        <span class="stack-tag" data-i18n="tag.lang">lenguaje</span>
       </div>
       <div class="stack-item reveal">
         <span class="stack-label">FastAPI</span>
-        <span class="stack-tag">framework</span>
+        <span class="stack-tag" data-i18n="tag.framework">framework</span>
       </div>
       <div class="stack-item reveal">
         <span class="stack-label">TypeScript</span>
-        <span class="stack-tag">lenguaje</span>
+        <span class="stack-tag" data-i18n="tag.lang">lenguaje</span>
       </div>
       <div class="stack-item reveal">
         <span class="stack-label">React</span>
@@ -262,11 +310,11 @@
       </div>
       <div class="stack-item reveal">
         <span class="stack-label">PostgreSQL</span>
-        <span class="stack-tag">datos</span>
+        <span class="stack-tag" data-i18n="tag.data">datos</span>
       </div>
       <div class="stack-item reveal">
         <span class="stack-label">Docker &amp; K8s</span>
-        <span class="stack-tag">infraestructura</span>
+        <span class="stack-tag" data-i18n="tag.infra">infraestructura</span>
       </div>
       <div class="stack-item reveal">
         <span class="stack-label">Playwright</span>
@@ -274,34 +322,41 @@
       </div>
       <div class="stack-item reveal">
         <span class="stack-label">Robot Framework</span>
-        <span class="stack-tag">automatización</span>
+        <span class="stack-tag" data-i18n="tag.auto">automatización</span>
       </div>
       <div class="stack-item reveal">
         <span class="stack-label">Git &amp; CI/CD</span>
-        <span class="stack-tag">entrega</span>
+        <span class="stack-tag" data-i18n="tag.delivery">entrega</span>
       </div>
     </div>
   </section>
 
-  <section class="languages" id="idiomas">
-    <p class="eyebrow reveal">Idiomas</p>
-    <h2 class="reveal">Cómo me comunico</h2>
-    <div class="lang-grid">
-      <div class="lang-item reveal">
-        <span class="lang-label">Inglés</span>
-        <span class="lang-tag">nivel profesional</span>
+  <section class="education" id="educacion">
+    <p class="eyebrow reveal" data-i18n="edu.eyebrow">Educación</p>
+    <h2 class="reveal" data-i18n="edu.title">De dónde vengo</h2>
+    <div class="edu-grid">
+      <div class="edu-item reveal">
+        <span class="edu-date" data-i18n="edu.ubaDate">2023 — presente</span>
+        <h3 class="edu-title" data-i18n="edu.ubaTitle">Licenciatura en Ciencias de la Computación</h3>
+        <p class="edu-org" data-i18n="edu.ubaOrg">Universidad de Buenos Aires, Facultad de Ciencias Exactas y Naturales</p>
       </div>
-      <div class="lang-item reveal">
-        <span class="lang-label">Español</span>
-        <span class="lang-tag">nativo</span>
+      <div class="edu-item reveal">
+        <span class="edu-date">2026</span>
+        <h3 class="edu-title">Advanced Learning Algorithms</h3>
+        <p class="edu-org">DeepLearning.AI</p>
+      </div>
+      <div class="edu-item reveal">
+        <span class="edu-date" data-i18n="edu.langEyebrow">Idiomas</span>
+        <h3 class="edu-title" data-i18n="edu.langTitle">Español (nativo) · Inglés (nivel profesional)</h3>
+        <p class="edu-org" data-i18n="edu.langOrg">Lectura, escritura y comunicación técnica fluida en ambos idiomas</p>
       </div>
     </div>
   </section>
 
   <section class="contact" id="contacto">
-    <p class="eyebrow reveal">Contacto</p>
-    <h2 class="reveal">¿Hablamos?</h2>
-    <p class="contact-sub reveal">Abierto a proyectos, prácticas y buenas conversaciones sobre software.</p>
+    <p class="eyebrow reveal" data-i18n="contact.eyebrow">Contacto</p>
+    <h2 class="reveal" data-i18n="contact.title">¿Hablamos?</h2>
+    <p class="contact-sub reveal" data-i18n="contact.sub">Abierto a proyectos, prácticas y buenas conversaciones sobre software.</p>
     <div class="contact-cards">
       <a class="contact-card reveal" href="https://www.linkedin.com/in/juli%C3%A1n-ascenzi-19435b320/" target="_blank" rel="noopener">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.11 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.5h4.56V23H.22V8.5zM8.34 8.5h4.37v1.98h.06c.61-1.15 2.1-2.36 4.33-2.36 4.63 0 5.49 3.05 5.49 7.02V23h-4.56v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.66 1.8-2.66 3.65V23H8.34V8.5z"/></svg>
