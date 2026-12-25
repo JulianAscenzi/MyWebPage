@@ -507,6 +507,9 @@ main { position: relative; z-index: 1; }
 .project-card.is-featured {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
 }
+.project-card.project-card--wide {
+  grid-column: 1 / -1;
+}
 .project-card:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
@@ -856,6 +859,8 @@ a:focus-visible, button:focus-visible {
 .projects-grid .reveal:nth-child(3) { transition-delay: 180ms; }
 .projects-grid .reveal:nth-child(4) { transition-delay: 270ms; }
 .projects-grid .reveal:nth-child(5) { transition-delay: 360ms; }
+.projects-grid .reveal:nth-child(6) { transition-delay: 450ms; }
+.projects-grid .reveal:nth-child(7) { transition-delay: 540ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .js-ready .reveal {
